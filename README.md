@@ -122,8 +122,8 @@ Dependencies:
 ## Team members
 | Name | ID |
 |---|---|
-| Your name | Your ID |
-| Partner's name | Partner's ID |
+| Md Kamrul islam | 243000922E |
+| Zannatul Mawa | 243000222E |
 
 ## References
 1. Ali Khan (2020). Dataset containing smoking and not-smoking images. Mendeley Data. https://doi.org/10.17632/7b52hhzs3r.1
