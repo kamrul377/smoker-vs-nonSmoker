@@ -1,8 +1,33 @@
+
+
+
+
+
+
+
+
 # Smoker vs Non-Smoker Image Classification using CNN
 
 Digital Image Processing group project: binary classification of visible smoking activity in images.
 
 Two models are compared: a custom CNN and MobileNetV2 transfer learning. **MobileNetV2** was selected as the best model (by validation loss).
+
+## Objective
+To classify whether an image shows visible smoking activity, and to compare a CNN trained from scratch with a pretrained model on the same data.
+
+## Workflow
+```mermaid
+flowchart LR
+    A[Dataset] --> B[Cleaning and deduplication]
+    B --> C[70/15/15 split]
+    C --> D[Augmentation]
+    D --> E[Custom CNN / MobileNetV2]
+    E --> F[Test evaluation]
+    F --> G[Streamlit app]
+```
+
+## Tools and technologies
+Python, TensorFlow/Keras, NumPy, Pillow, Matplotlib, scikit-learn, Streamlit, Google Colab.
 
 ## Dataset
 Ali Khan (2020), *Dataset containing smoking and not-smoking images*, Mendeley Data, CC BY 4.0.
@@ -39,8 +64,8 @@ Adam (learning rate 0.001), binary cross-entropy, batch size 32, early stopping 
 
 ## Output preview
 ### Sample predictions
-![Sample predictions1](assets/predictions1.png)
-![Sample predictions2](assets/predictions2.png)
+![Sample predictions 1](assets/predictions1.png)
+![Sample predictions 2](assets/predictions2.png)
 
 ### Accuracy and loss curves
 ![Accuracy](assets/accuracy.png)
@@ -49,6 +74,25 @@ Adam (learning rate 0.001), binary cross-entropy, batch size 32, early stopping 
 ### Confusion matrices
 ![Custom CNN](assets/Custom_CNN_confusion.png)
 ![MobileNetV2](assets/MobileNetV2_confusion.png)
+
+## Result analysis (Custom CNN)
+| | Predicted NotSmoking | Predicted Smoking |
+|---|---|---|
+| **Actual NotSmoking** | 108 | 43 |
+| **Actual Smoking** | 35 | 108 |
+
+- 216 of 294 test images were classified correctly.
+- There were more false positives (43) than false negatives (35).
+- Training and validation accuracy stayed close by the end, showing no clear sign of overfitting.
+
+## Why MobileNetV2?
+It starts with features learned from ImageNet, so it needs less data than a network trained from scratch. In this project its validation accuracy and loss were clearly better than those of the custom CNN.
+
+## Future work
+- Fine-tune the last layers of MobileNetV2
+- Collect more varied images, including difficult cases such as pens or straws near the mouth
+- Use Grad-CAM to show which image regions affect a prediction
+- Remove near-duplicate images before splitting
 
 ## Setup and run
 Dependencies:
@@ -74,3 +118,13 @@ Dependencies:
 ## Limitations
 - The model classifies visible image content, not a person's real smoking status.
 - Near-identical (not byte-identical) images may appear in different splits.
+
+## Team members
+| Name | ID |
+|---|---|
+| Your name | Your ID |
+| Partner's name | Partner's ID |
+
+## References
+1. Ali Khan (2020). Dataset containing smoking and not-smoking images. Mendeley Data. https://doi.org/10.17632/7b52hhzs3r.1
+2. Sandler et al. (2018). MobileNetV2: Inverted Residuals and Linear Bottlenecks. CVPR.
