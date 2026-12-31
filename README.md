@@ -39,7 +39,8 @@ Adam (learning rate 0.001), binary cross-entropy, batch size 32, early stopping 
 
 ## Output preview
 ### Sample predictions
-![Sample predictions](assets/predictions.png)
+![Sample predictions1](assets/predictions1.png)
+![Sample predictions2](assets/predictions2.png)
 
 ### Accuracy and loss curves
 ![Accuracy](assets/accuracy.png)
